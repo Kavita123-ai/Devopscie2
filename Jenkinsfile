@@ -1,13 +1,12 @@
-
 pipeline {
     agent any
-    ttools {
-    jdk 'JDK21'
-    maven 'Maven3'
-}
+
+    tools {
+        jdk 'JDK21'
+        maven 'Maven3'
+    }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
