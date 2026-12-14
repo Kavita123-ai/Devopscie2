@@ -1,0 +1,37 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build and Test') {
+            steps {
+                bat 'mvn clean verify'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build and SonarQube Analysis Successful!'
+        }
+
+        failure {
+            echo 'Pipeline Failed!'
+        }
+    }
+}
