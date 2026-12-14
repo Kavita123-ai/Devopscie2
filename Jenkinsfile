@@ -1,7 +1,8 @@
 
 pipeline {
     agent any
-    tools {
+    ttools {
+    jdk 'JDK21'
     maven 'Maven3'
 }
 
